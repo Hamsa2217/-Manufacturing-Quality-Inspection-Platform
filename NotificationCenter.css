@@ -1,0 +1,353 @@
+
+.notification-center {
+  position: relative;
+  display: flex;
+  align-items: center;
+  z-index: 1000;
+}
+
+.notification-bell {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #e6ebf2;
+  border-radius: 50%;
+  background: #f5f7fb;
+  color: #34445c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: 0.2s ease;
+}
+
+.notification-bell:hover {
+  background: #eaf1ff;
+  color: #2563eb;
+}
+
+.notification-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 4px;
+  border-radius: 20px;
+  background: #ef4444;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid white;
+}
+
+.notification-panel {
+  position: absolute;
+  top: 54px;
+  right: 0;
+  width: 390px;
+  max-height: 620px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e5eaf1;
+  border-radius: 13px;
+  box-shadow: 0 12px 40px rgba(20, 35, 60, 0.17);
+  color: #25364d;
+}
+
+.notification-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px 18px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.notification-panel-header h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.notification-panel-header p {
+  margin: 5px 0 0;
+  color: #8591a3;
+  font-size: 12px;
+}
+
+.notification-close {
+  border: none;
+  background: transparent;
+  color: #718096;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.send-notification-open {
+  margin: 13px 15px 5px;
+  width: calc(100% - 30px);
+  padding: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.send-notification-open:hover,
+.notification-send-btn:hover {
+  background: #1d4ed8;
+}
+
+.notification-compose {
+  margin: 12px 15px;
+  padding: 14px;
+  background: #f7f9fc;
+  border: 1px solid #e7ecf3;
+  border-radius: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.notification-compose h4 {
+  margin: 0 0 5px;
+  font-size: 14px;
+}
+
+.notification-compose label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.notification-compose input,
+.notification-compose select,
+.notification-compose textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  border: 1px solid #dce3ed;
+  border-radius: 7px;
+  background: white;
+  outline: none;
+  color: #26364b;
+  font: inherit;
+  font-size: 12px;
+}
+
+.notification-compose input:focus,
+.notification-compose select:focus,
+.notification-compose textarea:focus {
+  border-color: #3b82f6;
+}
+
+.notification-compose textarea {
+  resize: vertical;
+}
+
+.notification-send-btn {
+  padding: 10px;
+  border: none;
+  border-radius: 7px;
+  background: #2563eb;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.notification-success {
+  margin: 10px 15px;
+  padding: 9px;
+  background: #ecfdf3;
+  color: #15803d;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+.mark-all-read {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 10px 15px;
+  padding: 7px 0;
+  border: none;
+  background: transparent;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.notification-list {
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+.notification-item {
+  display: flex;
+  gap: 12px;
+  padding: 15px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.notification-item.unread {
+  background: #f0f6ff;
+}
+
+.notification-item-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #e8efff;
+  color: #2563eb;
+}
+
+.notification-item-icon.critical {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.notification-item-icon.important {
+  background: #fff3d6;
+  color: #d97706;
+}
+
+.notification-item-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.notification-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.notification-item-top strong {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.notification-item-content p {
+  margin: 7px 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #526176;
+  overflow-wrap: anywhere;
+}
+
+.notification-item-content small {
+  display: block;
+  color: #8995a6;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.priority-label {
+  flex-shrink: 0;
+  padding: 3px 7px;
+  border-radius: 20px;
+  background: #edf1f6;
+  color: #526176;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.priority-label.important {
+  background: #fff3d6;
+  color: #b45309;
+}
+
+.priority-label.critical {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.mark-read-btn {
+  margin-top: 8px;
+  padding: 5px 8px;
+  border: 1px solid #d5e3fa;
+  border-radius: 5px;
+  background: white;
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.sent-label {
+  display: block;
+  margin-top: 7px;
+  color: #64748b;
+  font-size: 10px;
+}
+
+.notification-empty {
+  padding: 35px 20px;
+  text-align: center;
+  color: #94a3b8;
+}
+
+.notification-empty svg {
+  margin-bottom: 10px;
+}
+
+.notification-empty strong {
+  display: block;
+  color: #475569;
+  font-size: 13px;
+}
+
+.notification-empty p {
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .notification-panel {
+    position: fixed;
+    top: 75px;
+    right: 10px;
+    left: 10px;
+    width: auto;
+    max-height: calc(100vh - 95px);
+  }
+}
+
+.notification-center {
+  position: relative;
+  display: flex;
+  align-items: center;
+  z-index: 1000;
+}
+
+.notification-bell {
+  cursor: pointer;
+  position: relative;
+}
+
+.notification-panel {
+  position: absolute;
+  top: 54px;
+  right: 0;
+  z-index: 9999;
+}
